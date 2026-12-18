@@ -1,3 +1,2 @@
-requests
-jsonpickle
-python-firebase
+jsonpickle>=4.0.0
+requests>=2.32.5
