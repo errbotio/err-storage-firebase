@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "errbot-storage-firebase"
+version = "0.1.0"
+description = "Errbot storage plugin for Firebase Realtime Database."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jsonpickle>=4.0.0",
+    "requests>=2.32.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "errbot>=6.2.1",
+    "pre-commit>=4.0",
+    "pytest>=9.0",
+    "ruff>=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/errbotio/err-storage-firebase"
+Repository = "https://github.com/errbotio/err-storage-firebase"
+
+[project.entry-points."errbot.backend_plugins"]
+firebase = "err_storage_firebase:FirebasePlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+err_storage_firebase = ["*.plug"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

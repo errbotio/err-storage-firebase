@@ -4,3 +4,9 @@ Module = firebasepg
 
 [Documentation]
 Description = This is the storage plugin for Firebase.
+
+[Python]
+Version = 3
+
+[Errbot]
+min = 6.1.0
